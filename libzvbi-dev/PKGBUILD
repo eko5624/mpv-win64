@@ -9,7 +9,7 @@ license=('BSD' 'GPL2' 'LGPL2.1' 'MIT')
 source=("git+https://github.com/zapping-vbi/zvbi.git"
         "https://raw.githubusercontent.com/msys2/MINGW-packages/refs/heads/master/mingw-w64-zvbi/0001-zvbi-no-undefined.patch"
         "https://raw.githubusercontent.com/msys2/MINGW-packages/refs/heads/master/mingw-w64-zvbi/0002-use-ltlibiconv.patch")
-md5sums=('SKIP' 'SKIP')
+md5sums=('SKIP' 'SKIP' 'SKIP')
 
 build() {
   cd $srcdir/zvbi
