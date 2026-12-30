@@ -6,11 +6,15 @@ arch=('x86_64')
 url="https://github.com/zapping-vbi/zvbi"
 makedepends=('libiconv-dev' 'libpng-dev')
 license=('BSD' 'GPL2' 'LGPL2.1' 'MIT')
-source=("git+https://github.com/zapping-vbi/zvbi.git")
-md5sums=('SKIP')
+source=("git+https://github.com/zapping-vbi/zvbi.git"
+        "https://raw.githubusercontent.com/msys2/MINGW-packages/refs/heads/master/mingw-w64-zvbi/0001-zvbi-no-undefined.patch"
+        "https://raw.githubusercontent.com/msys2/MINGW-packages/refs/heads/master/mingw-w64-zvbi/0002-use-ltlibiconv.patch")
+md5sums=('SKIP' 'SKIP')
 
 build() {
   cd $srcdir/zvbi
+  patch -Np1 -i "${srcdir}/0001-zvbi-no-undefined.patch"
+  patch -Np1 -i "${srcdir}/0002-use-ltlibiconv.patch"
   autoreconf -ivf
   ./configure --prefix=/opt \
     --disable-shared \
@@ -22,11 +26,10 @@ build() {
     --disable-bktr \
     --disable-nls \
     --disable-proxy
-  make -C src
+  make -j1
 }
 
 package() {
   cd $srcdir/zvbi
-  DESTDIR=$pkgdir make -C src install
-  DESTDIR=$pkgdir make SUBDIRS=. install
+  DESTDIR=$pkgdir make -j1 install
 }
